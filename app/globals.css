@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fbfaf7;
+  color: #16211f;
+}
+
+::selection {
+  background: #c98b5c;
+  color: #16211f;
+}
+
+.section-pad {
+  padding: clamp(4rem, 8vw, 7.5rem) 0;
+}
+
+.container-x {
+  width: min(1160px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.hero-grid {
+  min-height: min(840px, 92vh);
+}
+
+.hero-copy {
+  animation: rise-in 900ms ease-out both;
+}
+
+.hero-panel {
+  animation: rise-in 900ms ease-out 180ms both;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.glass-nav {
+  background: rgba(251, 250, 247, 0.82);
+  backdrop-filter: blur(20px);
+}
+
+.image-vignette::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(22, 33, 31, 0.72) 0%, rgba(22, 33, 31, 0.32) 48%, rgba(22, 33, 31, 0.08) 100%),
+    linear-gradient(0deg, rgba(22, 33, 31, 0.52) 0%, rgba(22, 33, 31, 0.02) 42%);
+}
+
+.hero-photo-wrap {
+  background: #d6c0a5;
+}
+
+.hero-photo {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1);
+  transform-origin: center;
+}
+
+@media (max-width: 760px) {
+  .hero-photo {
+    object-position: 56% center;
+  }
+}
+
+.room-rail {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.room-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.room-card {
+  scroll-snap-align: start;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.room-card:hover {
+  border-color: rgba(168, 95, 61, 0.42);
+  box-shadow: 0 28px 80px rgba(22, 33, 31, 0.18);
+  transform: translateY(-8px);
+}
+
+.room-detail-gallery {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.room-card:hover .room-detail-gallery,
+.room-card:focus-within .room-detail-gallery {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.room-detail-photo {
+  transition:
+    transform 260ms ease,
+    filter 260ms ease;
+}
+
+.room-card:hover .room-detail-photo {
+  filter: saturate(1.08) contrast(1.02);
+  transform: scale(1.04);
+}
+
+.float-soft {
+  animation: float-soft 5.5s ease-in-out infinite;
+}
+
+.reveal-soft {
+  animation: rise-in 780ms ease-out both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 28%;
+}
+
+.pulse-cta {
+  position: relative;
+}
+
+.pulse-cta::after {
+  position: absolute;
+  inset: -5px;
+  content: "";
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  opacity: 0;
+  animation: cta-pulse 2.8s ease-out infinite;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1.01) translate3d(-0.5%, 0, 0);
+  }
+
+  to {
+    transform: scale(1.035) translate3d(0.5%, -0.5%, 0);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes cta-pulse {
+  0% {
+    opacity: 0.32;
+    transform: scale(0.96);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-grid {
+    min-height: 780px;
+  }
+}
